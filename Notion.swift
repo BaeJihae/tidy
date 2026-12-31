@@ -1,6 +1,6 @@
 import Foundation
 
-/// 업무판의 업무를 노션 이슈 트래커에 한쪽으로 반영하고, 일일 보고를 달력에 올린다.
+/// Tidy의 업무를 노션 이슈 트래커에 한쪽으로 반영하고, 일일 보고를 달력에 올린다.
 /// 앱이 만든 줄만 고치고 지운다. 설정 파일(notion-config.json)이 있을 때만 켜진다.
 enum Notion {
     struct Config: Codable { var issuesDB: String; var reportDB: String; var person: String; var name: String }
@@ -65,7 +65,7 @@ enum Notion {
         ]
     }
 
-    /// 업무판을 노션에 맞춘다. dry 면 쓰지 않고 할 일만 돌려준다.
+    /// Tidy을 노션에 맞춘다. dry 면 쓰지 않고 할 일만 돌려준다.
     @discardableResult
     static func sync(dry: Bool) throws -> [String] {
         let c = try config()
@@ -81,7 +81,7 @@ enum Notion {
         // 「내 정리」는 올리지 않는다. 위 업무를 먼저 만들어야 하위 작업을 연결할 수 있다.
         let wanted = board.tasks.filter { $0.personal != true }
         let gone = state.filter { id, _ in !wanted.contains { $0.id == id } }
-        guard gone.count <= 5 || gone.count * 2 <= state.count else { throw Failure("한꺼번에 \(gone.count)줄을 지우려 해서 멈췄습니다. 업무판 파일을 확인해 주세요") }
+        guard gone.count <= 5 || gone.count * 2 <= state.count else { throw Failure("한꺼번에 \(gone.count)줄을 지우려 해서 멈췄습니다. Tidy 파일을 확인해 주세요") }
 
         for t in wanted.filter({ $0.parent == nil }) + wanted.filter({ $0.parent != nil }) {
             let parentPage = t.parent.flatMap { state[$0]?.page }

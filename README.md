@@ -1,6 +1,12 @@
-# 업무판
+<p align="center"><img src="icons/app.png" width="120" alt="Tidy 아이콘"></p>
+
+# Tidy
 
 클로드 데스크톱 앱(Code 탭)의 세션, 내 업무, 매일 할 일을 한 화면에서 보는 맥 앱입니다. Swift 와 SwiftUI 로 만들었고, 서버 없이 내 맥 안에서만 돕니다.
+
+![오늘 화면: 브리핑, 매일 할 일, 우선순위 칸, 세션 목록](docs/today.jpg)
+
+화면의 업무와 숫자는 꾸며 낸 예시입니다.
 
 ## 할 수 있는 것
 - **세션**: 클로드 세션을 답 필요, 작업 중, PR 열림으로 나눠 보고, 눌러서 그 세션으로 갑니다. 세션 기록은 읽기만 합니다.
@@ -10,16 +16,23 @@
 - **브리핑과 제안**: 클로드가 명령줄로 수치 요약과 근거 있는 제안을 올리면 화면에 뜹니다. 받을지는 사람이 고릅니다.
 - **노션 연동(선택)**: 업무를 노션 데이터베이스에 반영하고 일일 보고를 올립니다. 설정 파일과 본인 키가 있을 때만 켜집니다.
 
+![달력과 클로드의 제안](docs/calendar.jpg)
+
+## 아이콘
+분홍과 파랑 한 세트로 그린 그림 아이콘을 씁니다. 원본은 [icons](icons) 폴더에 있습니다.
+
+![아이콘 모음](docs/icons.png)
+
 ## 설치
 애플 실리콘 맥(M1 이후), macOS 14 이상이 필요합니다.
 
-**만들어진 앱 받기**: Releases 에서 `session-board.zip` 을 받아 풀고, `업무판.app` 을 응용 프로그램 폴더로 옮깁니다. 정식 서명이 없는 앱이라 처음 열 때 막히면 아래 명령을 한 번 실행합니다.
+**만들어진 앱 받기**: Releases 에서 `tidy.zip` 을 받아 풀고, `Tidy.app` 을 응용 프로그램 폴더로 옮깁니다. 정식 서명이 없는 앱이라 처음 열 때 막히면 아래 명령을 한 번 실행합니다.
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/업무판.app
+xattr -dr com.apple.quarantine /Applications/Tidy.app
 ```
 
-**소스로 만들기**: Xcode 가 있으면 아래 명령으로 `~/Applications/업무판.app` 이 만들어집니다.
+**소스로 만들기**: Xcode 가 있으면 아래 명령으로 `~/Applications/Tidy.app` 이 만들어집니다.
 
 ```bash
 ./build.sh
@@ -31,7 +44,7 @@ xattr -dr com.apple.quarantine /Applications/업무판.app
 앱 안의 명령줄로 클로드가 같은 목록을 읽고 씁니다.
 
 ```bash
-~/Applications/업무판.app/Contents/MacOS/board help
+~/Applications/Tidy.app/Contents/MacOS/board help
 ```
 
 자주 쓰는 명령은 `list`(전체 보기), `add`, `sub`(하위 작업), `done`, `daily`(매일 할 일), `off`(쉬는 날), `suggest`(제안), `brief`(브리핑)입니다.

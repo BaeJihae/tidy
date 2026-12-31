@@ -1,8 +1,8 @@
 #!/bin/bash
-# 업무판을 만들어 ~/Applications 에 넣는다. 켜져 있으면 껐다 켜야 새 화면이 보인다.
+# Tidy을 만들어 ~/Applications 에 넣는다. 켜져 있으면 껐다 켜야 새 화면이 보인다.
 set -euo pipefail
 cd "$(dirname "$0")"
-app="$HOME/Applications/업무판.app"
+app="$HOME/Applications/Tidy.app"
 mkdir -p "$app/Contents/MacOS"
 swiftc -O -swift-version 5 -parse-as-library -target arm64-apple-macosx14.0 -o "$app/Contents/MacOS/board" ./*.swift
 cat > "$app/Contents/Info.plist" <<'P'
@@ -10,7 +10,7 @@ cat > "$app/Contents/Info.plist" <<'P'
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>local.session-board</string>
-<key>CFBundleName</key><string>업무판</string>
+<key>CFBundleName</key><string>Tidy</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleExecutable</key><string>board</string>
 <key>CFBundlePackageType</key><string>APPL</string>

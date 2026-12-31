@@ -47,8 +47,9 @@ struct Session: Identifiable, Equatable {
 
 /// 클로드 앱의 세션 기록을 읽기만 한다. 바뀐 파일만 다시 읽는다.
 final class SessionReader {
-    static let root = FileManager.default.homeDirectoryForCurrentUser
-        .appendingPathComponent("Library/Application Support/Claude/claude-code-sessions")
+    /// SESSION_BOARD_SESSIONS 로 다른 폴더를 읽게 할 수 있다(예시 화면을 찍을 때).
+    static let root = ProcessInfo.processInfo.environment["SESSION_BOARD_SESSIONS"].map { URL(fileURLWithPath: $0) }
+        ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Claude/claude-code-sessions")
     private var cache: [String: (stamp: Date, session: Session?)] = [:]
 
     func read() throws -> [Session] {

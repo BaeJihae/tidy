@@ -150,7 +150,7 @@ import SwiftUI
 struct BoardApp: App {
     @StateObject private var model = Model()
     var body: some Scene {
-        Window("업무판", id: "main") {
+        Window("Tidy", id: "main") {
             RootView().environmentObject(model).frame(minWidth: 980, minHeight: 600)
         }
         .defaultSize(width: 1280, height: 820)
@@ -181,7 +181,7 @@ struct MenuContent: View {
                 model.notice = "바꾸지 못했습니다. \(error.localizedDescription)"
             }
         }))
-        Button("업무판 열기") { openWindow(id: "main"); NSApp.activate(ignoringOtherApps: true) }
+        Button("Tidy 열기") { openWindow(id: "main"); NSApp.activate(ignoringOtherApps: true) }
         Button("끝내기") { NSApp.terminate(nil) }
     }
 }
