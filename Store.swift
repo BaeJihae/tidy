@@ -133,6 +133,7 @@ struct Board: Codable, Equatable {
 
     /// 쉬는 날과 빨간날에는 모두 쉰다. 반차, 늦은 출근, 조퇴에는 자리에 없는 시간의 일만 쉰다.
     func applies(_ d: Daily, on day: String) -> Bool {
+        if day < d.createdOn { return false }
         if d.weekdaysOnly && Day.isWeekend(day) { return false }
         if d.eventOnly && !events.contains(where: { $0.covers(day) }) { return false }
         guard let off = days.first(where: { $0.date == day }) else { return true }
